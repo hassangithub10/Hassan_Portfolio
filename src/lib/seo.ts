@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { SITE } from "./site";
 
-export const SITE_URL = "https://hassansarfraz.online";
-export const SITE_NAME = "Hassan Sarfraz — Web Design & Development Services";
-export const DEFAULT_TITLE = "Hassan Sarfraz | Freelance Web Designer & Next.js Developer for Businesses";
+export const SITE_URL = SITE.url;
+export const SITE_NAME = `${SITE.name} — Web Design & Development`;
+export const DEFAULT_TITLE =
+    "Hassan Sarfraz | Freelance Web Designer & Next.js Developer for Businesses";
 export const DEFAULT_DESCRIPTION =
     "Open for freelance projects. I design and build fast, search-ready WordPress and Next.js websites, custom web apps, and technical SEO that turn visitors into paying customers.";
 export const OG_IMAGE = `${SITE_URL}/og.png`;
@@ -14,6 +16,7 @@ export const DEFAULT_KEYWORDS = [
     "WordPress developer for hire",
     "website redesign agency",
     "technical SEO consultant",
+    "AEO and GEO optimization",
     "Hassan Sarfraz",
 ];
 
@@ -32,7 +35,6 @@ export function getDynamicSEO(
     const canonicalPath = dynamicData?.url ?? route;
     const canonicalUrl = canonicalPath === "/" ? SITE_URL : `${SITE_URL}${canonicalPath}`;
     const title = dynamicData?.title || fallbackTitle;
-
     const description = dynamicData?.description || fallbackDesc;
     const ogImage = dynamicData?.image || OG_IMAGE;
 
@@ -45,9 +47,9 @@ export function getDynamicSEO(
         title,
         description,
         keywords,
-        authors: [{ name: "Hassan Sarfraz", url: SITE_URL }],
-        creator: "Hassan Sarfraz",
-        publisher: "Hassan Sarfraz",
+        authors: [{ name: SITE.name, url: SITE_URL }],
+        creator: SITE.name,
+        publisher: SITE.name,
         alternates: {
             canonical: canonicalUrl,
         },
@@ -72,7 +74,7 @@ export function getDynamicSEO(
                     url: ogImage,
                     width: 1200,
                     height: 630,
-                    alt: "Hassan Sarfraz: websites that bring you customers",
+                    alt: "Hassan Sarfraz — Freelance Web Designer & Next.js Developer",
                 },
             ],
             locale: "en_US",
@@ -82,9 +84,7 @@ export function getDynamicSEO(
             card: "summary_large_image",
             title,
             description,
-            creator: "@hassansarfraz",
             images: [ogImage],
         },
     };
 }
-

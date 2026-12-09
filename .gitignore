@@ -99,6 +99,7 @@ LIVE_DB_QUERY_sold_out_overlay.sql
 /migrations
 README.txt
 *.txt
+!public/llms.txt
 public/images_KTC/brochures/.gitkeep
 public/images_KTC/brochures/.gitkeep
 public/images_KTC/umrah/.gitkeep

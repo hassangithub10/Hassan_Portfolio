@@ -1,0 +1,49 @@
+﻿# Hassan Sarfraz
+
+> Independent freelance web designer, Next.js full-stack developer, and technical SEO consultant based in Lahore, Pakistan. Available for freelance and contract projects across the US, UK, UAE, Pakistan, and worldwide.
+
+## Website
+- Homepage: https://hassansarfraz.online/
+- Contact & project enquiries: https://hassansarfraz.online/#contact
+- Sitemap: https://hassansarfraz.online/sitemap.xml
+
+## Services & Deliverables
+- Business Websites (WordPress, Elementor, Next.js): Mobile-first UI, CMS & lead capture in 2–4 weeks.
+- Web Apps & Portals (React, TypeScript, Node.js, MySQL): Auth, databases, APIs, and admin dashboards in 4–8 weeks.
+- Redesign & Speed Optimization (Figma, Next.js, Core Web Vitals): Mobile-first rebuilds with 301 redirect protection in 2–3 weeks.
+- Technical SEO, AEO & GEO: Semantic HTML, JSON-LD structured data, GA4, Google Search Console, and AI search readiness in 1–2 weeks.
+
+## Workflow
+1. Intro call: Clarify business goals, customers, and success metrics.
+2. Plan & Figma design: Sitemap and design approval before writing code.
+3. Build & review: Live preview link for iterative refinement.
+4. Launch & grow: Domain, SSL, Search Console, GA4 setup, and ongoing support.
+
+## Selected Client Work
+- Digital Konnecter Systems (IT & Software Integration): https://www.dks.com.pk
+- Oris Dental (Cosmetic Dentistry): https://www.oriscare.com
+- Khudii Welfare (Non-Profit & Digital Welfare): https://www.khudii.com
+- Cheo's Auto Service (Auto Repair, Arizona, US): https://www.cheosautoservice.com
+- Mindzbay (AI Communication Platform): https://www.mindzbay.com
+- Al Makki Al Madni Dialysis Center (Healthcare Charity): https://www.mmdcpak.com
+- D&D Autoworks (Auto Repair, Minneapolis, US): https://www.danddautoworks.com
+- Engr. Ali Zaman (Executive Personal Brand): https://www.alizaman.site
+
+## Experience & Education
+- Full-Stack Developer at Digital Konnecter Systems (DKS), Lahore (Nov 2023 – Present)
+- Freelance Web Designer, Developer & SEO Consultant (2022 – Present)
+- Frontend Development Intern at Pseudosquare, Lahore (Jan 2023 – Apr 2023)
+- BS (Hons) Computer Science, Government College University Faisalabad (2018 – 2022)
+
+## Frequently Asked Questions
+- Cost: Fixed-price quote provided after a brief intro call based on pages and scope.
+- Timeline: 2–4 weeks for business websites; 4–8 weeks for custom web apps.
+- Self-editing: WordPress sites include a visual editor; Next.js sites use structured content files, plus a post-launch walkthrough.
+- Search readiness: Includes semantic headings, metadata, JSON-LD schema, Core Web Vitals optimization, GA4, and Search Console setup.
+- International clients: Works remotely with clients in the US, UK, UAE, Pakistan, and worldwide.
+
+## Contact
+- Email: digitalwork.990@gmail.com
+- Location: Lahore, Pakistan
+- GitHub: https://github.com/hassangithub10
+- LinkedIn: https://linkedin.com/in/hassan-sarfraz-6047ba269

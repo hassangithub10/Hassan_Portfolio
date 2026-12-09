@@ -1,11 +1,14 @@
 ﻿import type { MetadataRoute } from "next";
+import { SITE } from "@/lib/site";
+
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return [
         {
-            url: "https://hassansarfraz.online/",
-            lastModified: new Date(),
-            changeFrequency: "weekly",
+            url: `${SITE.url}/`,
+            lastModified: new Date(SITE.lastUpdated),
+            changeFrequency: "monthly",
             priority: 1,
         },
     ];

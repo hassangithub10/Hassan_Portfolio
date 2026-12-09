@@ -37,7 +37,11 @@
   ],
   "exclude": [
     "node_modules",
+    "src/components/cinema/**",
+    "src/components/layout/**",
     "src/components/portfolio/**",
-    "src/components/ui/CinematicBackground.tsx"
+    "src/components/sections/**",
+    "src/components/ui/**",
+    "src/components/vane/**"
   ]
 }

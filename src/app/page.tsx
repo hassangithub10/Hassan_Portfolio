@@ -1,9 +1,9 @@
-﻿import TerminalPortfolio from "@/components/terminal/TerminalPortfolio";
-import StructuredData from "@/components/seo/StructuredData";
-import { getDynamicSEO } from "@/lib/seo";
-import { SERVICES, SITE } from "@/lib/site";
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import type { Graph } from "schema-dts";
+import StructuredData from "@/components/seo/StructuredData";
+import TerminalPortfolio from "@/components/terminal/TerminalPortfolio";
+import { getDynamicSEO } from "@/lib/seo";
+import { EDUCATION, FAQS, SERVICES, SITE, WORK } from "@/lib/site";
 
 export function generateMetadata(): Metadata {
     return getDynamicSEO("/");
@@ -17,8 +17,20 @@ export default function Home() {
                 "@type": "WebSite",
                 "@id": `${SITE.url}/#website`,
                 url: SITE.url,
-                name: "Hassan Sarfraz â€” Freelance Web Designer & Developer",
-                description: "Freelance web design, Next.js and WordPress development, and technical SEO services for growing businesses.",
+                name: "Hassan Sarfraz — Freelance Web Designer & Developer",
+                description:
+                    "Freelance web design, Next.js and WordPress development, and technical SEO services for growing businesses.",
+                inLanguage: "en-US",
+                publisher: { "@id": `${SITE.url}/#person` },
+            },
+            {
+                "@type": "ProfilePage",
+                "@id": `${SITE.url}/#webpage`,
+                url: SITE.url,
+                name: "Hassan Sarfraz | Freelance Web Designer & Next.js Developer",
+                isPartOf: { "@id": `${SITE.url}/#website` },
+                mainEntity: { "@id": `${SITE.url}/#person` },
+                dateModified: SITE.lastUpdated,
                 inLanguage: "en-US",
             },
             {
@@ -26,12 +38,32 @@ export default function Home() {
                 "@id": `${SITE.url}/#person`,
                 name: SITE.name,
                 url: SITE.url,
-                jobTitle: "Freelance Web Designer & Full-Stack Developer",
+                image: `${SITE.url}/portrait/hero.webp`,
+                jobTitle: SITE.role,
                 email: `mailto:${SITE.email}`,
-                address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
+                address: {
+                    "@type": "PostalAddress",
+                    addressLocality: "Lahore",
+                    addressCountry: "PK",
+                },
                 sameAs: [SITE.github, SITE.linkedin],
-                knowsAbout: ["Web design", "Web development", "Next.js", "React", "TypeScript", "WordPress", "Technical SEO", "Website performance"],
-                alumniOf: { "@type": "CollegeOrUniversity", name: "Government College University Faisalabad" },
+                knowsLanguage: ["English", "Urdu"],
+                knowsAbout: [
+                    "Web design",
+                    "Full-stack web development",
+                    "Next.js",
+                    "React",
+                    "TypeScript",
+                    "WordPress",
+                    "Technical SEO",
+                    "Answer Engine Optimization (AEO)",
+                    "Generative Engine Optimization (GEO)",
+                    "Core Web Vitals",
+                ],
+                alumniOf: {
+                    "@type": "CollegeOrUniversity",
+                    name: EDUCATION[0].institution,
+                },
             },
             {
                 "@type": "ProfessionalService",
@@ -42,8 +74,17 @@ export default function Home() {
                 email: SITE.email,
                 priceRange: "$$",
                 founder: { "@id": `${SITE.url}/#person` },
-                address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
-                areaServed: ["US", "GB", "AE", "PK", "Worldwide"],
+                address: {
+                    "@type": "PostalAddress",
+                    addressLocality: "Lahore",
+                    addressCountry: "PK",
+                },
+                areaServed: [
+                    { "@type": "Country", name: "United States" },
+                    { "@type": "Country", name: "United Kingdom" },
+                    { "@type": "Country", name: "United Arab Emirates" },
+                    { "@type": "Country", name: "Pakistan" },
+                ],
                 contactPoint: {
                     "@type": "ContactPoint",
                     contactType: "sales",
@@ -52,7 +93,7 @@ export default function Home() {
                 },
                 hasOfferCatalog: {
                     "@type": "OfferCatalog",
-                    name: "Freelance Web Design & Development Services",
+                    name: "Freelance Web Design, Development & SEO Services",
                     itemListElement: SERVICES.map((s) => ({
                         "@type": "Offer",
                         itemOffered: {
@@ -63,6 +104,37 @@ export default function Home() {
                         },
                     })),
                 },
+            },
+            {
+                "@type": "ItemList",
+                "@id": `${SITE.url}/#portfolio`,
+                name: "Selected Web Design & Development Client Projects",
+                numberOfItems: WORK.length,
+                itemListElement: WORK.map((project, index) => ({
+                    "@type": "ListItem",
+                    position: index + 1,
+                    item: {
+                        "@type": "CreativeWork",
+                        name: project.name,
+                        description: project.summary,
+                        url: project.url,
+                        image: `${SITE.url}${project.image}`,
+                        creator: { "@id": `${SITE.url}/#person` },
+                        keywords: project.stack.join(", "),
+                    },
+                })),
+            },
+            {
+                "@type": "FAQPage",
+                "@id": `${SITE.url}/#faq`,
+                mainEntity: FAQS.map((faq) => ({
+                    "@type": "Question",
+                    name: faq.q,
+                    acceptedAnswer: {
+                        "@type": "Answer",
+                        text: faq.a,
+                    },
+                })),
             },
             {
                 "@type": "BreadcrumbList",
@@ -86,5 +158,3 @@ export default function Home() {
         </>
     );
 }
-
-

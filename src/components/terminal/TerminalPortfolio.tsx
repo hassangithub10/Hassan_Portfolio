@@ -1,20 +1,26 @@
-﻿import { SITE, SERVICES, STATS, WORK } from "@/lib/site";
-import { educationData, experienceData, skillsData } from "@/lib/data";
-import ContactFooter from "@/components/vane/ContactFooter";
-
-const skillBars = skillsData.slice(0, 5);
-const education = educationData[0];
-const experience = experienceData.filter((item) => item.isVisible);
-
-function formatPeriod(value: string | Date | null | undefined, fallback = "") {
-    if (!value) return fallback;
-    return value instanceof Date
-        ? new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric" }).format(value)
-        : value;
-}
+﻿import Image from "next/image";
+import {
+    CONTACT,
+    EDUCATION,
+    EXPERIENCE,
+    FAQS,
+    NAV,
+    PROCESS,
+    SERVICES,
+    SITE,
+    SKILLS,
+    STATS,
+    WORK,
+} from "@/lib/site";
+import CopyEmailButton from "./CopyEmailButton";
+import InquiryForm from "./InquiryForm";
 
 function SectionLabel({ number }: { number: string }) {
-    return <p className="tp-label"><span>//</span> SECTION_{number} <b>{number}</b></p>;
+    return (
+        <p className="tp-label" aria-hidden="true">
+            <span>{"//"}</span> SECTION_{number} <b>{number}</b>
+        </p>
+    );
 }
 
 function Tag({ children }: { children: string }) {
@@ -25,120 +31,325 @@ export default function TerminalPortfolio() {
     return (
         <div className="terminal-root">
             <div className="tp-edge" aria-hidden="true" />
+            <a className="tp-skip-link" href="#main-content">
+                Skip to main content
+            </a>
+
             <header className="tp-header">
                 <nav className="tp-nav" aria-label="Main navigation">
-                    <a className="tp-brand" href="#top"><span>&gt;</span> HASSAN_SARFRAZ</a>
+                    <a className="tp-brand" href="#top">
+                        <span aria-hidden="true">&gt;</span> HASSAN_SARFRAZ
+                    </a>
+
+                    <ul className="tp-nav-links">
+                        {NAV.filter((item) => item.href !== "#contact").map((item) => (
+                            <li key={item.href}>
+                                <a className="tp-nav-link" href={item.href}>
+                                    {item.label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+
                     <div className="tp-nav-right">
-                        <a className="tp-icon-link" href={SITE.github} target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
-                        <a className="tp-icon-link" href={SITE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
-                        <a className="tp-nav-contact" href="#contact">[ CONTACT ]</a>
+                        <a
+                            className="tp-icon-link"
+                            href={SITE.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Hassan Sarfraz on GitHub"
+                        >
+                            GH
+                        </a>
+                        <a
+                            className="tp-icon-link"
+                            href={SITE.linkedin}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Hassan Sarfraz on LinkedIn"
+                        >
+                            in
+                        </a>
+                        <a className="tp-nav-contact" href="#contact">
+                            [ CONTACT ]
+                        </a>
                     </div>
                 </nav>
             </header>
 
-            <main className="tp-main">
-                <section id="top" className="tp-hero">
+            <main id="main-content" className="tp-main">
+                <section id="top" className="tp-hero" aria-labelledby="hero-heading">
                     <SectionLabel number="01" />
                     <div className="tp-hero-copy">
-                        <h1>HI ALL,<br />I’M HASSAN<br />SARFRAZ</h1>
-                        <p className="tp-intro">I design and build fast, search-ready websites and web apps that turn visitors into paying enquiries.</p>
+                        <p className="tp-availability">
+                            <span className="tp-availability-dot" aria-hidden="true" />
+                            {SITE.availability}
+                        </p>
+                        <h1 id="hero-heading">
+                            HASSAN SARFRAZ
+                            <span className="tp-h1-sub">FREELANCE WEB DESIGNER &amp; NEXT.JS DEVELOPER</span>
+                        </h1>
+                        <p className="tp-intro">
+                            I design and build fast, search-ready WordPress and Next.js websites, custom web apps, and
+                            technical SEO systems that turn visitors into paying enquiries.
+                        </p>
                         <div className="tp-actions">
-                            <a className="tp-button" href="#work">[ EXPLORE MY WORK ]</a>
-                            <a className="tp-icon-link" href={SITE.github} target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
-                            <a className="tp-icon-link" href={SITE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
+                            <a className="tp-button tp-button--primary" href="#work">
+                                [ EXPLORE CLIENT WORK ]
+                            </a>
+                            <a className="tp-button" href="#contact">
+                                [ REQUEST A QUOTE ]
+                            </a>
                         </div>
                     </div>
-                    <dl className="tp-stats">
-                        {STATS.slice(0, 3).map((stat) => (
+
+                    <dl className="tp-stats" aria-label="Key delivery metrics">
+                        {STATS.map((stat) => (
                             <div className="tp-stat" key={stat.label}>
-                                <dd>{stat.value}<span>{stat.suffix || (stat.value === 2 ? "+" : "")}</span></dd>
                                 <dt>{stat.label}</dt>
+                                <dd>
+                                    {stat.value}
+                                    {stat.suffix ? <span>{stat.suffix}</span> : null}
+                                </dd>
                             </div>
                         ))}
                     </dl>
                 </section>
 
-                <section id="services" className="tp-section">
+                <section id="services" className="tp-section" aria-labelledby="services-heading">
                     <SectionLabel number="02" />
-                    <h2>WHAT I DO<span>.</span></h2>
-                    <p className="tp-section-lead">Freelance web designer and full-stack developer creating fast, useful digital products for growing businesses.</p>
+                    <h2 id="services-heading">
+                        WEB DESIGN, DEVELOPMENT &amp; TECHNICAL SEO SERVICES<span>.</span>
+                    </h2>
+                    <p className="tp-section-lead">
+                        Fixed-quote digital products engineered for mobile speed, clean semantic code, and client
+                        conversions.
+                    </p>
                     <div className="tp-service-list">
                         {SERVICES.map((service, index) => (
                             <article className="tp-service" key={service.id}>
                                 <div className="tp-service-copy">
-                                    <h3><span>&gt;</span> {service.title}</h3>
+                                    <h3>
+                                        <span aria-hidden="true">&gt;</span> {service.title}
+                                    </h3>
                                     <p>{service.text}</p>
+                                    <p className="tp-deliverable">{service.deliverable}</p>
                                 </div>
-                                <div className="tp-tags">{service.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}</div>
-                                <span className="tp-row-index">0{index + 1}</span>
+                                <div className="tp-tags">
+                                    {service.tags.map((tag) => (
+                                        <Tag key={tag}>{tag}</Tag>
+                                    ))}
+                                </div>
+                                <span className="tp-row-index" aria-hidden="true">
+                                    0{index + 1}
+                                </span>
                             </article>
                         ))}
                     </div>
                 </section>
 
-                <section id="skills" className="tp-section">
+                <section id="skills" className="tp-section" aria-labelledby="skills-heading">
                     <SectionLabel number="03" />
-                    <h2>PROFICIENCY<span>.</span></h2>
-                    <p className="tp-section-lead">Strong across responsive interfaces, modern web applications, and conversion-focused site performance.</p>
+                    <h2 id="skills-heading">
+                        CORE STACK &amp; TECHNICAL PROFICIENCY<span>.</span>
+                    </h2>
+                    <p className="tp-section-lead">
+                        Production experience across modern frontend frameworks, WordPress, databases, and search
+                        analytics.
+                    </p>
                     <div className="tp-skills">
-                        {skillBars.map((skill) => (
-                            <div className="tp-skill" key={skill.id}>
-                                <div className="tp-skill-heading"><span>{skill.name.toUpperCase()}</span><b>{skill.proficiencyLevel}%</b></div>
-                                <div className="tp-meter"><span style={{ width: `${skill.proficiencyLevel}%` }} /></div>
+                        {SKILLS.map((skill) => (
+                            <div className="tp-skill" key={skill.name}>
+                                <div className="tp-skill-heading">
+                                    <span className="tp-skill-name">
+                                        <Image
+                                            src={skill.icon}
+                                            alt={skill.alt}
+                                            width={20}
+                                            height={20}
+                                            loading="lazy"
+                                        />
+                                        {skill.name.toUpperCase()}
+                                    </span>
+                                    <b>{skill.level}%</b>
+                                </div>
+                                <div
+                                    className="tp-meter"
+                                    role="progressbar"
+                                    aria-label={`${skill.name} proficiency`}
+                                    aria-valuenow={skill.level}
+                                    aria-valuemin={0}
+                                    aria-valuemax={100}
+                                >
+                                    <span style={{ width: `${skill.level}%` }} />
+                                </div>
                             </div>
                         ))}
                     </div>
                 </section>
 
-                <section id="education" className="tp-section">
+                <section id="work" className="tp-section" aria-labelledby="work-heading">
                     <SectionLabel number="04" />
-                    <h2>EDUCATION<span>.</span></h2>
-                    {education && <article className="tp-education">
-                        <span className="tp-prompt">[ {formatPeriod(education.startDate)} — {formatPeriod(education.endDate)} ]</span>
-                        <h3>{education.institution}</h3>
-                        <p>{education.degree} · {education.fieldOfStudy}</p>
-                        {education.description && <p className="tp-education-detail">{education.description}</p>}
-                    </article>}
-                </section>
-
-                <section id="experience" className="tp-section">
-                    <SectionLabel number="05" />
-                    <h2>EXPERIENCE<span>.</span></h2>
-                    <div className="tp-experience-grid">
-                        {experience.map((item) => (
-                            <article className="tp-card tp-experience" key={item.id}>
-                                <p className="tp-prompt">{formatPeriod(item.startDate)} — {formatPeriod(item.endDate, "Present")}</p>
-                                <h3>{item.company || "Independent"}</h3>
-                                <p className="tp-role">{item.position} <span>· {item.location}</span></p>
-                                <ul>{item.responsibilities.split("\n").filter(Boolean).slice(0, 3).map((line) => <li key={line}>{line}</li>)}</ul>
-                            </article>
-                        ))}
-                    </div>
-                </section>
-
-                <section id="work" className="tp-section">
-                    <SectionLabel number="06" />
-                    <h2>PROJECTS<span>.</span></h2>
+                    <h2 id="work-heading">
+                        CLIENT WEBSITES &amp; WEB APP CASE STUDIES<span>.</span>
+                    </h2>
+                    <p className="tp-section-lead">
+                        Selected production websites built for businesses and non-profits across the US and Pakistan.
+                    </p>
                     <div className="tp-project-grid">
-                        {WORK.slice(0, 6).map((project, index) => (
+                        {WORK.map((project, index) => (
                             <article className="tp-card tp-project" key={project.name}>
-                                <p className="tp-prompt">[ PROJ_00{index + 1} ]</p>
+                                <div className="tp-project-media">
+                                    <Image
+                                        src={project.image}
+                                        alt={project.alt}
+                                        width={1280}
+                                        height={720}
+                                        loading="lazy"
+                                    />
+                                </div>
+                                <p className="tp-prompt">
+                                    [ PROJ_{String(index + 1).padStart(3, "0")} ] · {project.industry}
+                                </p>
                                 <h3>{project.name}</h3>
                                 <p>{project.summary}</p>
-                                <div className="tp-tags">{project.stack.map((tag) => <Tag key={tag}>{tag}</Tag>)}</div>
-                                <a href={project.url} target="_blank" rel="noreferrer">↗ VIEW PROJECT</a>
+                                <div className="tp-tags">
+                                    {project.stack.map((tag) => (
+                                        <Tag key={tag}>{tag}</Tag>
+                                    ))}
+                                </div>
+                                <a
+                                    href={project.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`Visit ${project.name} website (opens in a new tab)`}
+                                >
+                                    ↗ VISIT LIVE SITE
+                                </a>
                             </article>
                         ))}
                     </div>
                 </section>
 
+                <section id="process" className="tp-section" aria-labelledby="process-heading">
+                    <SectionLabel number="05" />
+                    <h2 id="process-heading">
+                        HOW WE WORK FROM INTRO CALL TO LAUNCH<span>.</span>
+                    </h2>
+                    <p className="tp-section-lead">
+                        A clear four-step workflow with fixed pricing and direct weekly previews.
+                    </p>
+                    <ol className="tp-process-grid">
+                        {PROCESS.map((step, index) => (
+                            <li className="tp-card tp-process-card" key={step.title}>
+                                <p className="tp-prompt">[ STEP_0{index + 1} ]</p>
+                                <h3>{step.title}</h3>
+                                <p>{step.text}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </section>
 
-                <ContactFooter />
+                <section id="experience" className="tp-section" aria-labelledby="experience-heading">
+                    <SectionLabel number="06" />
+                    <h2 id="experience-heading">
+                        EXPERIENCE &amp; COMPUTER SCIENCE EDUCATION<span>.</span>
+                    </h2>
+                    <div className="tp-experience-grid">
+                        {EXPERIENCE.map((item) => (
+                            <article className="tp-card tp-experience" key={item.id}>
+                                <p className="tp-prompt">{item.period}</p>
+                                <h3>{item.company}</h3>
+                                <p className="tp-role">
+                                    {item.position} <span>· {item.location}</span>
+                                </p>
+                                <ul>
+                                    {item.highlights.map((line) => (
+                                        <li key={line}>{line}</li>
+                                    ))}
+                                </ul>
+                            </article>
+                        ))}
+                    </div>
+
+                    {EDUCATION.map((edu) => (
+                        <article className="tp-education" key={edu.id}>
+                            <p className="tp-prompt">[ EDUCATION · {edu.period} ]</p>
+                            <h3>{edu.institution}</h3>
+                            <p>{edu.degree}</p>
+                            <p className="tp-education-detail">{edu.detail}</p>
+                        </article>
+                    ))}
+                </section>
+
+                <section id="faq" className="tp-section" aria-labelledby="faq-heading">
+                    <SectionLabel number="07" />
+                    <h2 id="faq-heading">
+                        FREQUENTLY ASKED QUESTIONS<span>.</span>
+                    </h2>
+                    <p className="tp-section-lead">
+                        Clear answers on pricing, timelines, WordPress/Next.js ownership, and SEO setup.
+                    </p>
+                    <div className="tp-faq-list">
+                        {FAQS.map((item, idx) => (
+                            <details className="tp-faq-item" key={item.q} open={idx === 0}>
+                                <summary className="tp-faq-trigger">
+                                    <span className="tp-faq-q">{item.q}</span>
+                                    <span className="tp-faq-plus" aria-hidden="true">
+                                        +
+                                    </span>
+                                </summary>
+                                <p className="tp-faq-a">{item.a}</p>
+                            </details>
+                        ))}
+                    </div>
+                </section>
+
+                <section id="contact" className="tp-section tp-contact" aria-labelledby="contact-heading">
+                    <SectionLabel number="08" />
+                    <div className="tp-contact-grid">
+                        <div className="tp-contact-info">
+                            <p className="tp-availability">
+                                <span className="tp-availability-dot" aria-hidden="true" />
+                                {SITE.availability}
+                            </p>
+                            <h2 id="contact-heading">
+                                {CONTACT.heading.toUpperCase()}
+                                <span>.</span>
+                            </h2>
+                            <p className="tp-contact-body">{CONTACT.body}</p>
+                            <div className="tp-contact-links">
+                                <a className="tp-mail" href={`mailto:${CONTACT.email}`}>
+                                    <span>{CONTACT.email}</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                                <CopyEmailButton email={CONTACT.email} />
+                            </div>
+                            <p className="tp-contact-location">{CONTACT.location}</p>
+                        </div>
+
+                        <InquiryForm />
+                    </div>
+                </section>
             </main>
-            <footer className="tp-bottom"><span>HASSAN_SARFRAZ</span><span>INDEPENDENT WEB DESIGN & DEVELOPMENT · LAHORE, PK</span><a href="#top">BACK TO TOP ↑</a></footer>
+
+            <footer className="tp-bottom">
+                <div className="tp-bottom-brand">
+                    <strong>{SITE.name.toUpperCase()}</strong>
+                    <span>{CONTACT.tagline}</span>
+                </div>
+                <nav aria-label="Social links" className="tp-bottom-social">
+                    {CONTACT.socials.map((s) => (
+                        <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
+                            {s.label}
+                        </a>
+                    ))}
+                </nav>
+                <div className="tp-bottom-meta">
+                    <span>© {SITE.copyrightYear} {SITE.name}. All rights reserved.</span>
+                    <a href="#top">BACK TO TOP ↑</a>
+                </div>
+            </footer>
         </div>
     );
 }
-
-
-
