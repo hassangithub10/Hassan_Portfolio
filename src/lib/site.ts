@@ -3,8 +3,8 @@
  */
 export const SITE = {
     name: "Hassan Sarfraz",
-    role: "Freelance Web Designer & Full-Stack Developer",
-    headline: "Freelance Web Designer & Next.js Developer",
+    role: "Next.js Developer & AI Enthusiast",
+    headline: "NEXT.JS DEVELOPER & AI Enthusiast",
     url: "https://hassansarfraz.online",
     email: "digitalwork.990@gmail.com",
     /** International format, digits only (e.g. "923001234567"). Leave empty to hide the WhatsApp button. */
@@ -33,7 +33,8 @@ export const NAV = [
 export const PROJECT_TYPES = [
     "Business website",
     "Web app or portal",
-    "Redesign",
+    "POS system",
+    "Substantial CMS",
     "SEO and analytics",
     "Not sure yet",
 ] as const;
@@ -63,27 +64,27 @@ export const STATS = [
 export const SERVICES = [
     {
         id: "website",
-        title: "Business Websites",
-        text: "Clear, fast websites that explain what you do and make it easy to call, book, or enquire. Built on WordPress or Next.js to fit your team.",
-        deliverable: "2–4 weeks · Mobile-first UI, CMS & lead capture",
-        tags: ["WordPress", "Elementor", "Next.js"],
-        projectType: "Business website",
+        title: "Business Websites & Substantial CMS",
+        text: "Clear, fast websites and Substantial CMS platforms that give your team full editorial control over content, media, and landing pages. Built on Next.js, headless CMS, or WordPress.",
+        deliverable: "2–4 weeks · Substantial CMS, mobile-first UI & lead capture",
+        tags: ["Next.js", "Substantial CMS", "WordPress", "Elementor"],
+        projectType: "Substantial CMS",
     },
     {
         id: "apps",
-        title: "Web Apps & Portals",
-        text: "Custom booking tools, donor and member portals, and operational dashboards with authentication, validation, and reliable databases.",
-        deliverable: "4–8 weeks · Auth, MySQL/PostgreSQL, APIs & admin UI",
-        tags: ["React", "TypeScript", "Node.js", "MySQL"],
-        projectType: "Web app or portal",
+        title: "Web Apps, AI Workflows & POS Systems",
+        text: "Custom Point of Sale (POS) platforms, AI-assisted workflows, booking tools, and operational dashboards with inventory sync, invoicing, role-based auth, and reliable databases.",
+        deliverable: "4–8 weeks · POS terminal UI, AI tools, MySQL/PostgreSQL & admin",
+        tags: ["Next.js", "POS Systems", "AI Integration", "TypeScript", "MySQL"],
+        projectType: "POS system",
     },
     {
         id: "redesign",
-        title: "Redesign & Speed Optimization",
-        text: "Rebuilding slow or dated sites mobile-first for Core Web Vitals while preserving URL equity, redirects, and existing search rankings.",
+        title: "Redesign, 3D UI & Speed Optimization",
+        text: "Rebuilding slow or dated sites mobile-first with interactive 3D motion and Core Web Vitals tuning while preserving URL equity, redirects, and existing search rankings.",
         deliverable: "2–3 weeks · Core Web Vitals, 301 redirects & UI overhaul",
-        tags: ["Figma", "Next.js", "Core Web Vitals"],
-        projectType: "Redesign",
+        tags: ["Figma", "Next.js", "GSAP / Three.js", "Core Web Vitals"],
+        projectType: "Business website",
     },
     {
         id: "seo",
@@ -279,8 +280,12 @@ export const FAQS = [
         a: "A typical business website takes two to four weeks from kickoff to launch. Custom web apps or portals take four to eight weeks with an agreed milestone schedule.",
     },
     {
-        q: "Can I update text and pages myself after launch?",
-        a: "Yes. WordPress sites include an intuitive visual editor, and Next.js sites use clean structured content files—both paired with a post-launch walkthrough.",
+        q: "Can I manage content with a Substantial CMS after launch?",
+        a: "Yes. I build Substantial CMS setups—whether headless CMS for Next.js or custom WordPress architectures—with intuitive visual editors, structured content models, and a post-launch walkthrough.",
+    },
+    {
+        q: "Do you build custom POS (Point of Sale) and inventory systems?",
+        a: "Yes. I build browser-based POS terminal interfaces, inventory and billing dashboards, and storefront-to-POS integrations using Next.js, TypeScript, Node.js, and MySQL.",
     },
     {
         q: "Will my website be set up for Google and AI search?",
@@ -302,7 +307,7 @@ export const CONTACT = {
     body: `Share your project scope, budget range, and timeline. I review every inquiry personally and reply ${SITE.replyTime} with honest guidance and a fixed quote.`,
     email: SITE.email,
     location: `${SITE.location} · Serving clients worldwide`,
-    tagline: "Freelance Web Design, Next.js Development & Technical SEO.",
+    tagline: "Next.js Development, AI Workflows, POS Systems & Substantial CMS.",
     socials: [
         { label: "GitHub", href: SITE.github },
         { label: "LinkedIn", href: SITE.linkedin },

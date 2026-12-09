@@ -4,10 +4,10 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
     return {
-        name: "Hassan Sarfraz — Web Designer & Next.js Developer",
+        name: "Hassan Sarfraz — Next.js Developer & AI Enthusiast",
         short_name: "Hassan Sarfraz",
         description:
-            "Fast, search-ready WordPress and Next.js websites, web apps, and technical SEO built to bring in customers.",
+            "Next.js web apps, AI workflows, custom POS systems, Substantial CMS platforms, and technical SEO.",
         start_url: "/",
         display: "standalone",
         background_color: "#08090a",

@@ -1,6 +1,6 @@
 ﻿# Hassan Sarfraz
 
-> Independent freelance web designer, Next.js full-stack developer, and technical SEO consultant based in Lahore, Pakistan. Available for freelance and contract projects across the US, UK, UAE, Pakistan, and worldwide.
+> Next.js Developer & AI Enthusiast building high-performance web apps, custom POS systems, Substantial CMS platforms, and technical SEO systems based in Lahore, Pakistan. Available for freelance and contract projects across the US, UK, UAE, Pakistan, and worldwide.
 
 ## Website
 - Homepage: https://hassansarfraz.online/
@@ -8,9 +8,9 @@
 - Sitemap: https://hassansarfraz.online/sitemap.xml
 
 ## Services & Deliverables
-- Business Websites (WordPress, Elementor, Next.js): Mobile-first UI, CMS & lead capture in 2–4 weeks.
-- Web Apps & Portals (React, TypeScript, Node.js, MySQL): Auth, databases, APIs, and admin dashboards in 4–8 weeks.
-- Redesign & Speed Optimization (Figma, Next.js, Core Web Vitals): Mobile-first rebuilds with 301 redirect protection in 2–3 weeks.
+- Business Websites & Substantial CMS (Next.js, Substantial CMS, WordPress, Elementor): Mobile-first UI, Substantial CMS & lead capture in 2–4 weeks.
+- Web Apps, AI Workflows & POS Systems (Next.js, POS Systems, AI Integration, TypeScript, MySQL): POS terminal UI, AI tools, databases, APIs, and admin dashboards in 4–8 weeks.
+- Redesign, 3D UI & Speed Optimization (Figma, Next.js, GSAP / Three.js, Core Web Vitals): Mobile-first rebuilds with 301 redirect protection in 2–3 weeks.
 - Technical SEO, AEO & GEO: Semantic HTML, JSON-LD structured data, GA4, Google Search Console, and AI search readiness in 1–2 weeks.
 
 ## Workflow
@@ -38,7 +38,8 @@
 ## Frequently Asked Questions
 - Cost: Fixed-price quote provided after a brief intro call based on pages and scope.
 - Timeline: 2–4 weeks for business websites; 4–8 weeks for custom web apps.
-- Self-editing: WordPress sites include a visual editor; Next.js sites use structured content files, plus a post-launch walkthrough.
+- Substantial CMS & Self-editing: Custom Substantial CMS, WordPress visual editor, and Next.js structured content workflows, plus a post-launch walkthrough.
+- Custom POS Systems: Browser-based Point of Sale interfaces, inventory tracking, and billing dashboards built on Next.js, TypeScript, and MySQL.
 - Search readiness: Includes semantic headings, metadata, JSON-LD schema, Core Web Vitals optimization, GA4, and Search Console setup.
 - International clients: Works remotely with clients in the US, UK, UAE, Pakistan, and worldwide.
 

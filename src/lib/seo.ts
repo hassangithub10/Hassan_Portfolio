@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 import { SITE } from "./site";
 
 export const SITE_URL = SITE.url;
-export const SITE_NAME = `${SITE.name} — Web Design & Development`;
+export const SITE_NAME = `${SITE.name} — Next.js Developer & AI Enthusiast`;
 export const DEFAULT_TITLE =
-    "Hassan Sarfraz | Freelance Web Designer & Next.js Developer for Businesses";
+    "Hassan Sarfraz | Next.js Developer & AI Enthusiast · POS & Substantial CMS";
 export const DEFAULT_DESCRIPTION =
-    "Open for freelance projects. I design and build fast, search-ready WordPress and Next.js websites, custom web apps, and technical SEO that turn visitors into paying customers.";
+    "Open for freelance projects. I design and build fast Next.js web apps, AI workflows, custom POS systems, Substantial CMS platforms, and technical SEO that turn visitors into paying customers.";
 export const OG_IMAGE = `${SITE_URL}/og.png`;
 export const DEFAULT_KEYWORDS = [
-    "freelance web designer",
+    "Next.js developer",
+    "AI enthusiast web developer",
+    "POS system web developer",
+    "Substantial CMS developer",
     "freelance Next.js developer",
     "hire web developer Pakistan",
-    "business website design services",
     "WordPress developer for hire",
-    "website redesign agency",
     "technical SEO consultant",
     "AEO and GEO optimization",
     "Hassan Sarfraz",
@@ -74,7 +75,7 @@ export function getDynamicSEO(
                     url: ogImage,
                     width: 1200,
                     height: 630,
-                    alt: "Hassan Sarfraz — Freelance Web Designer & Next.js Developer",
+                    alt: "Hassan Sarfraz — Next.js Developer & AI Enthusiast",
                 },
             ],
             locale: "en_US",
