@@ -5,7 +5,7 @@ import gsap from "gsap";
 import Hls from "hls.js";
 
 const roles = [
-  "Frontend Developer",
+  "Full Stack Developer",
   "AI Specialist",
   "Creative Technologist",
   "Fullstack Engineer",

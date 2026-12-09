@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+﻿import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Anton, Onest } from "next/font/google";
 import "./globals.css";
@@ -20,8 +20,8 @@ const onest = Onest({
 });
 
 export const viewport: Viewport = {
-    themeColor: "#fff8f0",
-    colorScheme: "light",
+    themeColor: "#08090a",
+    colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
@@ -86,3 +86,4 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </html>
     );
 }
+

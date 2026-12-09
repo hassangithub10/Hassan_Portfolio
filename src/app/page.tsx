@@ -1,7 +1,7 @@
-import VaneApp from "@/components/vane/VaneApp";
+﻿import TerminalPortfolio from "@/components/terminal/TerminalPortfolio";
 import StructuredData from "@/components/seo/StructuredData";
 import { getDynamicSEO } from "@/lib/seo";
-import { FAQS, SERVICES, SITE } from "@/lib/site";
+import { SERVICES, SITE } from "@/lib/site";
 import type { Metadata } from "next";
 import type { Graph } from "schema-dts";
 
@@ -17,7 +17,7 @@ export default function Home() {
                 "@type": "WebSite",
                 "@id": `${SITE.url}/#website`,
                 url: SITE.url,
-                name: "Hassan Sarfraz — Freelance Web Designer & Developer",
+                name: "Hassan Sarfraz â€” Freelance Web Designer & Developer",
                 description: "Freelance web design, Next.js and WordPress development, and technical SEO services for growing businesses.",
                 inLanguage: "en-US",
             },
@@ -65,15 +65,6 @@ export default function Home() {
                 },
             },
             {
-                "@type": "FAQPage",
-                "@id": `${SITE.url}/#faq`,
-                mainEntity: FAQS.map((f) => ({
-                    "@type": "Question",
-                    name: f.q,
-                    acceptedAnswer: { "@type": "Answer", text: f.a },
-                })),
-            },
-            {
                 "@type": "BreadcrumbList",
                 "@id": `${SITE.url}/#breadcrumb`,
                 itemListElement: [
@@ -91,7 +82,9 @@ export default function Home() {
     return (
         <>
             <StructuredData data={jsonLd as unknown as Record<string, unknown>} />
-            <VaneApp />
+            <TerminalPortfolio />
         </>
     );
 }
+
+

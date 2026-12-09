@@ -36,7 +36,7 @@ export default function SchemaGenerator(props: SchemaGeneratorProps) {
             name: props.data.name || "Hassan Sarfraz",
             url: props.data.url || "https://hassansarfraz.online",
             sameAs: props.data.socialLinks || [],
-            jobTitle: props.data.jobTitle || "Frontend Developer & AI Enthusiast",
+            jobTitle: props.data.jobTitle || "Full Stack Developer & AI Enthusiast",
             worksFor: {
                 "@type": "Organization",
                 name: props.data.company || "Digital Konnector Systems (DKS)",

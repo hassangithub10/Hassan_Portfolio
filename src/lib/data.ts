@@ -2,7 +2,7 @@ import { Project, Experience, Education } from "./types";
 
 export const personalInfoData = {
     fullName: "Hassan Sarfraz",
-    title: "Frontend Developer & AI Enthusiast",
+    title: "Full Stack Developer & AI Enthusiast",
     bio: "I craft high-performance, cinematic web experiences with a focus on modern aesthetics and technical excellence. With over 3 years of experience in the digital realm, I bridge the gap between complex backend logic and pixel-perfect frontend interfaces.",
     email: "hassan@example.com", // Placeholder
     location: "Faisalabad, Pakistan",
@@ -249,7 +249,7 @@ export const experienceData: Experience[] = [
     {
         id: 1,
         company: "Digital Konnector Systems (DKS)",
-        position: "Frontend Developer",
+        position: "Full Stack Developer",
         location: "Lahore",
         startDate: "Nov 2023",
         endDate: "Present",
