@@ -2,11 +2,12 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { setLenis } from "@/lib/scroll";
 
 /**
- * Lenis smooth scroll on a single rAF loop. Native touch scrolling is kept on phones
- * (syncTouch off) so mobile never feels laggy.
+ * Lenis smooth scroll synchronized with GSAP ScrollTrigger via a single gsap.ticker clock.
+ * Native touch scrolling is preserved on mobile so touch devices stay responsive.
  */
 export default function SmoothScroll() {
     useEffect(() => {
@@ -16,15 +17,17 @@ export default function SmoothScroll() {
         const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 1 });
         setLenis(lenis);
 
-        let raf = 0;
-        const loop = (t: number) => {
-            lenis.raf(t);
-            raf = requestAnimationFrame(loop);
+        lenis.on("scroll", ScrollTrigger.update);
+
+        const tick = (time: number) => {
+            lenis.raf(time * 1000);
         };
-        raf = requestAnimationFrame(loop);
+        gsap.ticker.add(tick);
+        gsap.ticker.lagSmoothing(0);
 
         return () => {
-            cancelAnimationFrame(raf);
+            gsap.ticker.remove(tick);
+            lenis.off("scroll", ScrollTrigger.update);
             lenis.destroy();
             setLenis(null);
         };

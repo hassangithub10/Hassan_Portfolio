@@ -1,26 +1,29 @@
 import type { Config } from "tailwindcss";
 
-// Your zip had no tailwind config. If you already have one, merge only the `colors` block.
 const config: Config = {
-    content: ["./src/**/*.{ts,tsx}"],
-    theme: {
-        extend: {
-            colors: {
-                ink: "#1e1e24",
-                night: "#26262d",
-                slate2: "#2f2f38",
-                bone: "#fff8f0",
-                mist: "#b9b0a8",
-                tungsten: "#92140c",
-                ember: "#e4513d",
-                lagoon: "#e4513d",
-            },
-            fontFamily: {
-                display: ["var(--font-display)", "system-ui", "sans-serif"],
-                body: ["var(--font-body)", "system-ui", "sans-serif"],
-            },
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          ink: "#1e1e24",
+          red: "#92140c",
+          ivory: "#fff8f0",
+          sand: "#f3eee7",
+          muted: "#69656a",
         },
+      },
+      fontFamily: {
+        display: ["var(--font-anton)", "Impact", "sans-serif"],
+        sans: ["var(--font-onest)", "system-ui", "sans-serif"],
+      },
+      maxWidth: { "site": "1440px" },
+      transitionTimingFunction: {
+        cinematic: "cubic-bezier(.16,1,.3,1)",
+      },
     },
-    plugins: [],
+  },
+  plugins: [],
 };
+
 export default config;

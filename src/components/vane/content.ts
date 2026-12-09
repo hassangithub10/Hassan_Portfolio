@@ -1,8 +1,8 @@
 /**
- * Copy for the one-pager. Business data (projects, services, stats, contact)
+ * Copy for the Service Provider experience. Business data (projects, services, stats, FAQs, contact)
  * is read from @/lib/site so there is a single source of truth.
  */
-import { OUTCOMES, SERVICES, SITE, STATS, WORK } from "@/lib/site";
+import { FAQS, OUTCOMES, PROCESS, SERVICES, SITE, STATS, WORK } from "@/lib/site";
 
 export const BRAND = {
     first: "Hassan",
@@ -13,43 +13,53 @@ export const BRAND = {
 };
 
 export const NAV_LINKS = [
-    { label: "Story", href: "#story" },
-    { label: "Work", href: "#work" },
-    { label: "Impact", href: "#impact" },
     { label: "Services", href: "#services" },
+    { label: "Work", href: "#work" },
+    { label: "Process", href: "#process" },
+    { label: "FAQ", href: "#faq" },
     { label: "Contact", href: "#contact" },
 ];
 
 export const HERO = {
-    roles: ["Designer", "Developer", "Optimizer", "Partner"],
+    availability: "Open to work · Accepting new client projects",
+    roles: ["Web Design", "Next.js & WordPress", "Technical SEO", "Conversion Focus"],
+    h1Text: `${SITE.name} — Freelance Web Designer & Next.js Developer for Business Websites`,
     description:
-        "I design and build business websites that bring in customers. Fast, search-ready, and made to turn visitors into messages.",
-    cue: "Scroll to enter",
+        "Available for freelance & contract work. I design and build fast, search-ready websites and web apps that turn visitors into paying enquiries.",
+    primaryCta: "Start a project",
+    secondaryCta: "View services",
+    cue: "Scroll to explore",
 };
 
-export const MARQUEE_WORDS = ["Design Clean", "Build Fast", "Rank Higher", "Convert Visitors", "Launch Confidently"];
+export const MARQUEE_WORDS = [
+    "Open for Projects",
+    "Fixed-Quote Builds",
+    "Next.js & WordPress",
+    "Technical SEO & GEO",
+    "Convert Visitors",
+];
 
 export const STORY = {
-    eyebrow: "The Story",
-    heading: "Websites should earn their keep.",
-    body: "I'm a web designer and developer in Lahore. For over four years I've built sites for businesses in the US and Pakistan, from family auto shops and dental practices to a welfare platform and an IT integrator. The through-line never changed: make the business easy to find, easy to trust and easy to contact.",
+    eyebrow: "Why Hire Me",
+    heading: "Websites built to bring in customers.",
+    body: "I'm a freelance web designer and full-stack developer based in Lahore, working with businesses in the US, UK, UAE, and Pakistan. Instead of bloated templates or agency overhead, you work directly with the person designing, coding, and optimizing your site for speed, search, and enquiries.",
     principles: [
         ...OUTCOMES,
         {
-            title: "Launch is the start",
-            text: "I stay available for fixes, updates and new pages. If something breaks, you message me, not a ticket queue.",
+            title: "Direct freelance partnership",
+            text: "Clear fixed quotes, weekly live previews, and direct post-launch support — you message me, never a ticket queue.",
         },
     ],
 };
 
 export const WORK_SECTION = {
-    eyebrow: "Selected Work",
+    eyebrow: "Selected Client Work",
     heading: "Sites that bring in customers.",
     items: WORK.slice(0, 6),
 };
 
 export const IMPACT = {
-    eyebrow: "By The Numbers",
+    eyebrow: "Proven Track Record",
     heading: "Four years, measured.",
     stats: STATS.map((s) => ({ value: `${s.value}${s.suffix}`, label: s.label })),
 };
@@ -62,24 +72,46 @@ const SERVICE_IMAGES: Record<string, string> = {
     seo: "/uploads/2026/03/mindzbay.webp",
 };
 
+const SERVICE_DELIVERABLES: Record<string, string> = {
+    website: "2–4 weeks · Mobile-first UI, CMS & contact forms",
+    apps: "4–8 weeks · Auth, database, APIs & admin dashboard",
+    redesign: "2–3 weeks · Core Web Vitals, 301 redirects & fresh UI",
+    seo: "1–2 weeks · Schema JSON-LD, GA4, Search Console & llms.txt",
+};
+
 export const SERVICES_SECTION = {
-    eyebrow: "Services",
-    heading: "What I do.",
+    eyebrow: "Services & Deliverables",
+    heading: "How I can help your business.",
     items: SERVICES.map((s) => ({
         id: s.id,
         title: s.title,
         text: s.text,
         tags: s.tags,
+        projectType: s.projectType,
+        deliverable: SERVICE_DELIVERABLES[s.id] ?? "Fixed-quote scope",
         image: SERVICE_IMAGES[s.id] ?? "/uploads/2026/03/dks.webp",
     })),
 };
 
+export const PROCESS_SECTION = {
+    eyebrow: "How We Work Together",
+    heading: "From intro call to launch.",
+    steps: PROCESS,
+};
+
+export const FAQ_SECTION = {
+    eyebrow: "Common Questions",
+    heading: "Clear answers before we start.",
+    items: FAQS,
+};
+
 export const CONTACT = {
-    eyebrow: "Let's Build",
-    heading: "Need a website that brings in customers?",
-    body: `Tell me about your business. I reply ${SITE.replyTime}.`,
+    eyebrow: "Hire Me / Get a Quote",
+    heading: "Have a project in mind? Let's build it.",
+    body: `Tell me what you're building and your rough timeline. I review every brief personally and reply ${SITE.replyTime} with honest advice and a fixed quote.`,
     email: SITE.email,
-    tagline: "Designed & built with care.",
+    location: `${SITE.location} · Serving clients worldwide`,
+    tagline: "Freelance Web Design, Development & SEO.",
     socials: [
         { label: "GitHub", href: SITE.github },
         { label: "LinkedIn", href: SITE.linkedin },

@@ -1,18 +1,14 @@
-"use client";
+﻿"use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import LiquidImage from "./LiquidImage";
+import type { MouseEvent } from "react";
+import { scrollToTarget } from "@/lib/scroll";
 import { BRAND, HERO } from "./content";
 
-gsap.registerPlugin(ScrollTrigger);
-
-function Letters({ text, delay }: { text: string; delay: number }) {
+function Letters({ text }: { text: string }) {
     return (
         <span className="hn-line" aria-hidden="true">
             {[...text].map((c, i) => (
-                <span key={`${c}-${i}`} className="hn-ch" style={{ animationDelay: `${delay + i * 52}ms` }}>
+                <span key={`${c}-${i}`} className="hn-ch" style={{ animationDelay: `${i * 24}ms` }}>
                     {c}
                 </span>
             ))}
@@ -21,68 +17,48 @@ function Letters({ text, delay }: { text: string; delay: number }) {
 }
 
 export default function Hero() {
-    const heroRef = useRef<HTMLElement>(null);
-
-    useEffect(() => {
-        const hero = heroRef.current;
-        if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-        const ctx = gsap.context(() => {
-            const portrait = hero.querySelector<HTMLElement>(".hero-portrait");
-            const glow = hero.querySelector<HTMLElement>(".hero-orbit");
-            const lines = hero.querySelectorAll<HTMLElement>(".hero-motion-line");
-            if (portrait) {
-                gsap.fromTo(portrait, { y: 36, scale: 0.94 }, {
-                    y: -18, scale: 1.035, ease: "none",
-                    scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.8 },
-                });
-            }
-            if (glow) {
-                gsap.to(glow, { rotation: 24, scale: 1.12, ease: "none", scrollTrigger: {
-                    trigger: hero, start: "top top", end: "bottom top", scrub: 1,
-                } });
-            }
-            lines.forEach((line, i) => gsap.to(line, {
-                xPercent: i % 2 ? 24 : -24, opacity: 0.12, ease: "none",
-                scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 1.2 },
-            }));
-        }, hero);
-
-        return () => ctx.revert();
-    }, []);
+    const goTo = (target: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+        e.preventDefault();
+        scrollToTarget(target);
+    };
 
     return (
-        <section id="top" data-scene="home" ref={heroRef} className="hero">
+        <section id="top" data-scene="home" className="hero relative isolate w-full overflow-hidden">
             <div className="hero-motion" aria-hidden="true">
                 <span className="hero-orbit" />
-                <span className="hero-motion-line hero-motion-line--one" />
-                <span className="hero-motion-line hero-motion-line--two" />
                 <span className="hero-crosshair">HS <i /> 2026</span>
             </div>
 
-            <div className="hero-top">
-                <h2 className="hero-roles">
-                    {HERO.roles.map((r, i) => (
-                        <span key={r} className="role">
-                            <span className="role-i" style={{ animationDelay: `${200 + i * 80}ms` }}>{r}</span>
-                        </span>
-                    ))}
-                </h2>
-                <p className="hero-desc">{HERO.description}</p>
-            </div>
-
-            <div className="hero-portrait">
-                <LiquidImage
-                    bare priority src={BRAND.portrait} alt={`${BRAND.full}: cinematic portrait`}
-                    maxScale={18} position="center center" sizes="(min-width: 1024px) 58vw, 100vw" className="hero-fig"
-                />
-            </div>
-
-            <div className="hero-fade" />
-            <h1 className="hero-name" aria-label={BRAND.full}>
-                <Letters text={BRAND.first} delay={0} />
-                <Letters text={BRAND.last} delay={240} />
+            <h1 className="hero-name">
+                <span className="v-sr">{HERO.h1Text}</span>
+                <Letters text={BRAND.first} />
+                <Letters text={BRAND.last} />
             </h1>
+
+            <div className="hero-top">
+                <div className="hero-role-col">
+                    <p className="availability-pill">
+                        <span className="availability-dot" aria-hidden="true" />
+                        {HERO.availability}
+                    </p>
+                    <p className="hero-roles mt-4">
+                        {HERO.roles.map((role) => <span key={role} className="role"><span className="role-i">{role}</span></span>)}
+                    </p>
+                </div>
+
+                <div className="hero-intro-col">
+                    <p className="hero-desc">{HERO.description}</p>
+                    <div className="hero-actions">
+                        <a href="#contact" onClick={goTo("#contact")} className="btn-accent">
+                            {HERO.primaryCta} <span aria-hidden="true">↗</span>
+                        </a>
+                        <a href="#services" onClick={goTo("#services")} className="btn-ghost-vane">
+                            {HERO.secondaryCta}
+                        </a>
+                    </div>
+                </div>
+            </div>
+
             <div className="hero-cue"><span className="hero-cue-rule" />{HERO.cue}</div>
         </section>
     );

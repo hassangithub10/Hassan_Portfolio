@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { prefillProject } from "@/lib/scroll";
 import LiquidImage from "./LiquidImage";
 import { Eyebrow, RevealText } from "./Reveal";
 import { SERVICES_SECTION } from "./content";
@@ -11,11 +12,16 @@ export default function Services() {
     const cur = items[active];
 
     return (
-        <section id="services" data-scene="services" className="section">
+        <section
+            id="services"
+            data-scene="services"
+            data-merge-section=""
+            className="section relative w-full px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-28 xl:px-12"
+        >
             <Eyebrow>{SERVICES_SECTION.eyebrow}</Eyebrow>
             <RevealText as="h2" text={SERVICES_SECTION.heading} className="h-plain" />
 
-            <div className="svc">
+            <div className="svc mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
                 <ul className="svc-list">
                     {items.map((s, i) => (
                         <li key={s.id}>
@@ -47,7 +53,16 @@ export default function Services() {
                             </span>
                         ))}
                     </p>
-                    <p className="svc-foot label">{cur.tags.join(" — ")}</p>
+                    <p className="svc-foot label">{cur.deliverable}</p>
+                    <div className="mt-5">
+                        <button
+                            type="button"
+                            onClick={() => prefillProject(cur.projectType)}
+                            className="btn-accent"
+                        >
+                            Request quote for {cur.title} <span aria-hidden="true">↗</span>
+                        </button>
+                    </div>
                     <LiquidImage
                         src={cur.image}
                         alt={`${cur.title} example project`}

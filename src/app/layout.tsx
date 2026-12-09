@@ -3,7 +3,6 @@ import Script from "next/script";
 import { Anton, Onest } from "next/font/google";
 import "./globals.css";
 import "./vane.css";
-import ReCaptchaLoader from "@/components/seo/ReCaptchaLoader";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, DEFAULT_KEYWORDS, SITE_URL, OG_IMAGE } from "@/lib/seo";
 
 const anton = Anton({
@@ -83,8 +82,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 )}
 
                 {children}
-
-                <ReCaptchaLoader />
             </body>
         </html>
     );

@@ -1,12 +1,12 @@
-import type { MetadataRoute } from "next";
+﻿import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return [
         {
-            url: "https://hassansarfraz.online",
+            url: "https://hassansarfraz.online/",
             lastModified: new Date(),
-            changeFrequency: "monthly",
-            priority: 1.0,
+            changeFrequency: "weekly",
+            priority: 1,
         },
     ];
-}
+}

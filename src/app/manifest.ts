@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
         description: "Fast, good-looking business websites that bring in customers.",
         start_url: "/",
         display: "standalone",
-        background_color: "#070A10",
-        theme_color: "#070A10",
+        background_color: "#fff8f0",
+        theme_color: "#92140c",
 
         icons: [
             {

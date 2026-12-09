@@ -11,6 +11,7 @@ import {
     navigationItemsData
 } from "./data";
 import { verifyRecaptchaServer } from "./recaptcha";
+import { validateContactInquiry } from "./validation";
 
 
 // Fetch personal info
@@ -111,6 +112,16 @@ export async function submitContactForm(formData?: {
     ipAddress?: string;
     recaptchaToken?: string;
 }) {
+    const check = validateContactInquiry({
+        name: formData?.name,
+        email: formData?.email,
+        projectType: formData?.subject,
+        message: formData?.message,
+        recaptchaToken: formData?.recaptchaToken,
+    });
+    if (!check.valid) {
+        return { success: false, message: "Please provide valid contact details." };
+    }
     if (formData?.recaptchaToken) {
         const verification = await verifyRecaptchaServer(formData.recaptchaToken);
         if (!verification.success || (verification.score !== undefined && verification.score < 0.5)) {

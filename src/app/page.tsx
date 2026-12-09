@@ -3,21 +3,22 @@ import StructuredData from "@/components/seo/StructuredData";
 import { getDynamicSEO } from "@/lib/seo";
 import { FAQS, SERVICES, SITE } from "@/lib/site";
 import type { Metadata } from "next";
+import type { Graph } from "schema-dts";
 
 export function generateMetadata(): Metadata {
     return getDynamicSEO("/");
 }
 
 export default function Home() {
-    const jsonLd = {
+    const jsonLd: Graph = {
         "@context": "https://schema.org",
         "@graph": [
             {
                 "@type": "WebSite",
                 "@id": `${SITE.url}/#website`,
                 url: SITE.url,
-                name: "Hassan Sarfraz",
-                description: "Web designer and developer building business websites that bring in customers.",
+                name: "Hassan Sarfraz — Freelance Web Designer & Developer",
+                description: "Freelance web design, Next.js and WordPress development, and technical SEO services for growing businesses.",
                 inLanguage: "en-US",
             },
             {
@@ -25,11 +26,11 @@ export default function Home() {
                 "@id": `${SITE.url}/#person`,
                 name: SITE.name,
                 url: SITE.url,
-                jobTitle: "Web Designer & Developer",
+                jobTitle: "Freelance Web Designer & Full-Stack Developer",
                 email: `mailto:${SITE.email}`,
                 address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
                 sameAs: [SITE.github, SITE.linkedin],
-                knowsAbout: ["Web design", "Web development", "Next.js", "React", "WordPress", "Technical SEO", "Website performance"],
+                knowsAbout: ["Web design", "Web development", "Next.js", "React", "TypeScript", "WordPress", "Technical SEO", "Website performance"],
                 alumniOf: { "@type": "CollegeOrUniversity", name: "Government College University Faisalabad" },
             },
             {
@@ -39,15 +40,27 @@ export default function Home() {
                 url: SITE.url,
                 image: `${SITE.url}/og.png`,
                 email: SITE.email,
+                priceRange: "$$",
                 founder: { "@id": `${SITE.url}/#person` },
                 address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
-                areaServed: ["US", "PK", "Worldwide"],
+                areaServed: ["US", "GB", "AE", "PK", "Worldwide"],
+                contactPoint: {
+                    "@type": "ContactPoint",
+                    contactType: "sales",
+                    email: SITE.email,
+                    availableLanguage: ["English", "Urdu"],
+                },
                 hasOfferCatalog: {
                     "@type": "OfferCatalog",
-                    name: "Web services",
+                    name: "Freelance Web Design & Development Services",
                     itemListElement: SERVICES.map((s) => ({
                         "@type": "Offer",
-                        itemOffered: { "@type": "Service", name: s.title, description: s.text },
+                        itemOffered: {
+                            "@type": "Service",
+                            name: s.title,
+                            description: s.text,
+                            provider: { "@id": `${SITE.url}/#person` },
+                        },
                     })),
                 },
             },
@@ -60,12 +73,24 @@ export default function Home() {
                     acceptedAnswer: { "@type": "Answer", text: f.a },
                 })),
             },
+            {
+                "@type": "BreadcrumbList",
+                "@id": `${SITE.url}/#breadcrumb`,
+                itemListElement: [
+                    {
+                        "@type": "ListItem",
+                        position: 1,
+                        name: "Home",
+                        item: SITE.url,
+                    },
+                ],
+            },
         ],
     };
 
     return (
         <>
-            <StructuredData data={jsonLd} />
+            <StructuredData data={jsonLd as unknown as Record<string, unknown>} />
             <VaneApp />
         </>
     );

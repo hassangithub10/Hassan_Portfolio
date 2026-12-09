@@ -33,6 +33,8 @@ export const PROJECT_TYPES = [
 
 export const BUDGETS = ["Under $500", "$500 to $1,500", "$1,500 to $5,000", "$5,000+", "Let's discuss"];
 
+export const TIMELINES = ["ASAP (2–3 weeks)", "Within 1 month", "1–3 months", "Flexible"];
+
 export const OUTCOMES = [
     {
         title: "People find you",

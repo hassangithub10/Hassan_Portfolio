@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://hassansarfraz.online";
-export const SITE_NAME = "Hassan Sarfraz Portfolio";
-export const DEFAULT_TITLE = "Hassan Sarfraz | Web Designer & Developer for Business Websites";
+export const SITE_NAME = "Hassan Sarfraz — Web Design & Development Services";
+export const DEFAULT_TITLE = "Hassan Sarfraz | Freelance Web Designer & Next.js Developer for Businesses";
 export const DEFAULT_DESCRIPTION =
-    "I build fast, good-looking websites that bring in customers. WordPress and Next.js sites, web apps and SEO for clinics, shops, charities and growing companies. Get a fixed quote.";
+    "Open for freelance projects. I design and build fast, search-ready WordPress and Next.js websites, custom web apps, and technical SEO that turn visitors into paying customers.";
 export const OG_IMAGE = `${SITE_URL}/og.png`;
 export const DEFAULT_KEYWORDS = [
-    "web designer for hire",
-    "website developer Pakistan",
-    "business website design",
-    "Next.js developer",
-    "WordPress developer",
-    "website redesign",
-    "SEO setup",
+    "freelance web designer",
+    "freelance Next.js developer",
+    "hire web developer Pakistan",
+    "business website design services",
+    "WordPress developer for hire",
+    "website redesign agency",
+    "technical SEO consultant",
     "Hassan Sarfraz",
 ];
 

@@ -2,11 +2,15 @@
 
 import { useEffect } from "react";
 import WebGLScene from "@/components/cinema/WebGLScene";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import ContactFooter from "./ContactFooter";
+import Faq from "./Faq";
 import Hero from "./Hero";
 import Impact from "./Impact";
 import Marquee from "./Marquee";
 import Preloader from "./Preloader";
+import Process from "./Process";
+import ScrollRail from "./ScrollRail";
 import Services from "./Services";
 import SiteNav from "./SiteNav";
 import SmoothScroll from "./SmoothScroll";
@@ -36,25 +40,6 @@ export default function VaneApp() {
         const html = document.documentElement;
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const root = document.documentElement;
-        let scrollFrame = 0;
-        const updateAtmosphere = () => {
-            scrollFrame = 0;
-            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-            const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-            root.style.setProperty("--atmo-x", `${78 - progress * 54}%`);
-            root.style.setProperty("--atmo-y", `${24 + progress * 54}%`);
-            root.style.setProperty("--atmo-x2", `${12 + progress * 62}%`);
-            root.style.setProperty("--atmo-y2", `${76 - progress * 42}%`);
-            root.style.setProperty("--atmo-ring-x", `${66 - progress * 42}%`);
-            root.style.setProperty("--atmo-ring-y", `${48 + Math.sin(progress * Math.PI * 2) * 9}%`);
-            root.style.setProperty("--atmo-rotation", `${progress * 110}deg`);
-        };
-        const onScrollAtmosphere = () => {
-            if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateAtmosphere);
-        };
-        updateAtmosphere();
-        window.addEventListener("scroll", onScrollAtmosphere, { passive: true });
-        window.addEventListener("resize", onScrollAtmosphere);
 
         // Hero entrance, timed against the preloader wipe.
         const heroTimer = window.setTimeout(() => html.setAttribute("data-hero", "go"), reduced ? 0 : REVEAL_DELAY);
@@ -75,12 +60,55 @@ export default function VaneApp() {
             els.forEach((e) => io!.observe(e));
         }
 
+        // Unified GSAP ScrollTrigger for atmosphere parallax and seamless section merging
+        const ctx = reduced
+            ? null
+            : gsap.context(() => {
+                  ScrollTrigger.create({
+                      start: 0,
+                      end: "max",
+                      onUpdate: (self) => {
+                          const p = self.progress;
+                          root.style.setProperty("--atmo-x", `${78 - p * 54}%`);
+                          root.style.setProperty("--atmo-y", `${24 + p * 54}%`);
+                          root.style.setProperty("--atmo-x2", `${12 + p * 62}%`);
+                          root.style.setProperty("--atmo-y2", `${76 - p * 42}%`);
+                          root.style.setProperty("--atmo-ring-x", `${66 - p * 42}%`);
+                          root.style.setProperty("--atmo-ring-y", `${48 + Math.sin(p * Math.PI * 2) * 9}%`);
+                          root.style.setProperty("--atmo-rotation", `${p * 110}deg`);
+                      },
+                  });
+
+                  document.querySelectorAll<HTMLElement>("[data-merge-section]").forEach((section) => {
+                      gsap.fromTo(
+                          section,
+                          { y: 44, scale: 0.986, opacity: 0.72 },
+                          {
+                              y: 0,
+                              scale: 1,
+                              opacity: 1,
+                              ease: "none",
+                              transformOrigin: "center top",
+                              scrollTrigger: {
+                                  trigger: section,
+                                  start: "top 96%",
+                                  end: "top 38%",
+                                  scrub: 0.75,
+                              },
+                          }
+                      );
+                  });
+              });
+
         measureLines();
         document.fonts?.ready.then(measureLines);
         let rt = 0;
         const onResize = () => {
             clearTimeout(rt);
-            rt = window.setTimeout(measureLines, 200);
+            rt = window.setTimeout(() => {
+                measureLines();
+                ScrollTrigger.refresh();
+            }, 200);
         };
         window.addEventListener("resize", onResize);
 
@@ -101,12 +129,12 @@ export default function VaneApp() {
             clearTimeout(heroTimer);
             clearTimeout(rt);
             io?.disconnect();
+            ctx?.revert();
             window.removeEventListener("resize", onResize);
             window.removeEventListener("resize", adapt);
-            window.removeEventListener("scroll", onScrollAtmosphere);
-            window.removeEventListener("resize", onScrollAtmosphere);
-            if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
-            ["--atmo-x", "--atmo-y", "--atmo-x2", "--atmo-y2", "--atmo-ring-x", "--atmo-ring-y", "--atmo-rotation"].forEach((name) => root.style.removeProperty(name));
+            ["--atmo-x", "--atmo-y", "--atmo-x2", "--atmo-y2", "--atmo-ring-x", "--atmo-ring-y", "--atmo-rotation"].forEach(
+                (name) => root.style.removeProperty(name)
+            );
             html.removeAttribute("data-hero");
             html.style.removeProperty("font-size");
         };
@@ -118,14 +146,17 @@ export default function VaneApp() {
             <WebGLScene />
             <SmoothScroll />
             <Preloader />
+            <ScrollRail />
             <SiteNav />
             <main className="vane-main vane-content-layer">
                 <Hero />
                 <Marquee />
                 <Story />
+                <Services />
                 <Work />
                 <Impact />
-                <Services />
+                <Process />
+                <Faq />
                 <ContactFooter />
             </main>
         </>
